@@ -62,6 +62,14 @@ uploadForm.addEventListener('submit', async (event) => {
 });
 
 captureBtn.addEventListener('click', () => {
+  if (!video.videoWidth || !video.videoHeight) {
+    info.textContent = 'Webcam frame not ready yet. Wait a second and try again.';
+    return;
+  }
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
   const context = canvas.getContext('2d');
   canvas.style.display = 'block';
   context.drawImage(video, 0, 0, canvas.width, canvas.height);
